@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Today's Assignment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Today's Assignment</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Add Professor</h2>
+            <form method="POST" action="/add_professor">
+                <input name="name" placeholder="Name" required>
+                <input name="email" placeholder="Email" required>
+                <input name="whatsapp" placeholder="WhatsApp" required>
+                <button>Add</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Add Duty</h2>
+            <form method="POST" action="/add_duty">
+                <input name="professor" placeholder="Professor Name" required>
+                <input type="date" name="date" required>
+                <input type="time" name="time" required>
+                <div class="duty-type">
+                    <label>Type of Duty:</label><br>
+                    <label>
+                       <input type="radio" name="duty_type" value="Examination" required>
+                        Examination
+                    </label>
+                    <label>
+                          <input type="radio" name="duty_type" value="Class">
+                        Class
+                    </label>
+                </div>
+
+                <button>Add</button>
+            </form>
+        </div>
+
+    </div>
+
+    <h2>Professors</h2>
+    <ul>
+        {% for p in professors %}
+            <li>{{ p.name }} - {{ p.email }} - {{ p.whatsapp }}</li>
+        {% else %}
+            <li>No professors yet</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Duties</h2>
+    <ul>
+        {% for d in duties %}
+            <li>{{ d.professor }} - {{ d.date }} - {{ d.time }} - {{ d.duty_type }}</li>
+        {% else %}
+            <li>No duties yet</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
